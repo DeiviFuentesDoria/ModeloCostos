@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeación Global · Negocio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --surface: #ffffff;
+  --surface2: #faf8f4;
+  --border: #e2ddd5;
+  --accent: #1a3a2a;
+  --accent2: #c8622a;
+  --accent3: #2a6a4a;
+  --gold: #b8960c;
+  --text: #1a1a1a;
+  --text2: #4a4a4a;
+  --text3: #888;
+  --red: #c0392b;
+  --green: #1a6a3a;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--accent);color:#fff;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+.topbar-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;letter-spacing:-0.3px;}
+.topbar-sub{font-size:10px;opacity:.6;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.topbar-nav{display:flex;gap:4px;}
+.tab-btn{padding:8px 14px;border-radius:6px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:500;border:none;background:transparent;color:rgba(255,255,255,.6);transition:all .15s;letter-spacing:.5px;text-transform:uppercase;}
+.tab-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
+.tab-btn.active{background:rgba(255,255,255,.15);color:#fff;}
+
+/* MAIN */
+.main{padding:28px 32px;max-width:1300px;margin:0 auto;}
+.panel{display:none;animation:fadeIn .2s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
+.page-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--accent);line-height:1;}
+.page-subtitle{color:var(--text3);font-size:11px;margin-top:5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.card-title{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';display:inline-block;width:3px;height:14px;background:var(--accent);border-radius:2px;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border-top:3px solid var(--kc,var(--accent));}
+.kpi-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
+.kpi-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--kcolor,var(--accent));line-height:1;}
+.kpi-sub{font-size:10px;color:var(--text3);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+
+/* GRID LAYOUTS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.grid-65{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px;}
+.mb16{margin-bottom:16px;}
+
+/* TABLES */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead th{text-align:left;padding:9px 12px;background:var(--surface2);color:var(--text3);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:600;border-bottom:2px solid var(--border);white-space:nowrap;font-family:'IBM Plex Mono',monospace;}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--surface2);}
+tbody tr.total-row td{background:var(--surface2);font-weight:600;color:var(--text);border-top:2px solid var(--border);}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:16px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
+.fg input,.fg select{background:var(--surface2);border:1.5px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-family:'IBM Plex Mono',monospace;font-size:12px;outline:none;transition:border-color .15s;width:100%;}
+.fg input:focus,.fg select:focus{border-color:var(--accent);}
+.fg input[type=number]{text-align:right;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:6px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;border:none;transition:all .15s;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:#0f2519;}
+.btn-ghost{background:transparent;color:var(--text2);border:1.5px solid var(--border);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+
+/* PROGRESS BAR */
+.prog-wrap{margin-bottom:10px;}
+.prog-header{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;}
+.prog-label{color:var(--text2);}
+.prog-val{color:var(--text);font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.prog-track{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;border:1px solid var(--border);}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s ease;}
+
+/* ER ROWS */
+.er-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.er-row:last-child{border-bottom:none;}
+.er-label{color:var(--text2);}
+.er-value{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+.er-row.er-section{padding-top:14px;}
+.er-row.er-section .er-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);}
+.er-row.er-total{padding:12px 0;}
+.er-row.er-total .er-label{font-weight:600;color:var(--text);font-size:13px;}
+.er-row.er-total .er-value{font-size:16px;font-weight:700;}
+.er-row.er-sub .er-label{padding-left:14px;font-size:11px;color:var(--text3);}
+.er-row.er-sub .er-value{font-size:11px;}
+
+.pos{color:var(--green);}
+.neg{color:var(--red);}
+.muted{color:var(--text3);}
+.mono{font-family:'IBM Plex Mono',monospace;}
+
+/* BAR CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:140px;padding-top:10px;}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.bar{width:100%;border-radius:3px 3px 0 0;min-height:2px;transition:height .5s cubic-bezier(.34,1.56,.64,1);}
+.bar-label{font-size:8px;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut-legend{display:flex;flex-direction:column;gap:8px;flex:1;}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text2);}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.legend-pct{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text);}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;font-family:'IBM Plex Mono',monospace;}
+.badge-green{background:rgba(26,106,58,.12);color:var(--green);}
+.badge-red{background:rgba(192,57,43,.12);color:var(--red);}
+.badge-gold{background:rgba(184,150,12,.12);color:var(--gold);}
+.badge-blue{background:rgba(42,90,160,.12);color:#2a5aa0;}
+
+/* METRIC BOX */
+.metric-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;}
+.metric-box .mb-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1;margin-bottom:4px;}
+.metric-box .mb-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
+
+/* EQUILIBRIO BOX */
+.eq-box{background:linear-gradient(135deg,var(--accent),var(--accent3));color:#fff;border-radius:var(--radius);padding:24px;text-align:center;}
+.eq-title{font-size:10px;text-transform:uppercase;letter-spacing:2px;opacity:.7;margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
+.eq-value{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;line-height:1;}
+.eq-sub{font-size:11px;opacity:.7;margin-top:6px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* TOAST */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--accent);color:#fff;padding:10px 18px;border-radius:6px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.15);animation:slideIn .2s ease;}
+@keyframes slideIn{from{transform:translateX(20px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* TABLA VENDEDORES */
+.vendedor-meta{font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace;}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--border);margin:14px 0;}
+
+/* COSTEO */
+.cost-block{background:var(--surface2);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:10px;}
+.cost-block-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-brand">Planeación Global</div>
+    <div class="topbar-sub">Negocio de Jugos & Alimentos</div>
+  </div>
+  <div class="topbar-nav">
+    <button class="tab-btn active" onclick="showTab('resumen',this)">Resumen</button>
+    <button class="tab-btn" onclick="showTab('productos',this)">Productos</button>
+    <button class="tab-btn" onclick="showTab('gastos',this)">Gastos</button>
+    <button class="tab-btn" onclick="showTab('resultados',this)">Edo. Resultados</button>
+    <button class="tab-btn" onclick="showTab('equilibrio',this)">Punto Equilibrio</button>
+    <button class="tab-btn" onclick="showTab('vendedores',this)">Vendedores</button>
+    <button class="tab-btn" onclick="showTab('costeo',this)">Costeo</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════ RESUMEN ══════════════════ -->
+<div id="panel-resumen" class="panel active">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Resumen Ejecutivo</div>
+      <div class="page-subtitle">Estado de resultados anual · negocio de jugos</div>
+    </div>
+    <button class="btn btn-primary" onclick="recalc()">↻ Recalcular Todo</button>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--kc:var(--green);--kcolor:var(--green)">
+      <div class="kpi-label">Ingresos & Ventas</div>
+      <div class="kpi-value" id="kpi-ingresos">$443,100</div>
+      <div class="kpi-sub">Anual · 5 productos</div>
+    </div>
+    <div class="kpi-card" style="--kc:#c8622a;--kcolor:#c8622a">
+      <div class="kpi-label">Costos Variables</div>
+      <div class="kpi-value" id="kpi-costos">$240,275</div>
+      <div class="kpi-sub">54.2% de ingresos</div>
+    </div>
+    <div class="kpi-card" style="--kc:var(--gold);--kcolor:var(--gold)">
+      <div class="kpi-label">Gastos Fijos</div>
+      <div class="kpi-value" id="kpi-gastos">$186,000</div>
+      <div class="kpi-sub">Venta + Administrativos</div>
+    </div>
+    <div class="kpi-card" style="--kc:var(--accent3);--kcolor:var(--accent3)">
+      <div class="kpi-label">Utilidad Neta</div>
+      <div class="kpi-value" id="kpi-utilidad">$16,825</div>
+      <div class="kpi-sub">3.8% margen neto</div>
+    </div>
+  </div>
+
+  <div class="grid-65">
+    <!-- Estado de Resultados -->
+    <div class="card">
+      <div class="card-title">Estado de Resultados Anual</div>
+      <div class="er-row">
+        <span class="er-label">(+) Ingresos & Ventas</span>
+        <span class="er-value pos" id="er-ingresos">$443,100</span>
+      </div>
+      <div class="er-row er-sub"><span class="er-label">Jugos (33.6%)</span><span class="er-value muted">$149,040</span></div>
+      <div class="er-row er-sub"><span class="er-label">Ensaladas (20.0%)</span><span class="er-value muted">$88,800</span></div>
+      <div class="er-row er-sub"><span class="er-label">Fruta (15.0%)</span><span class="er-value muted">$66,360</span></div>
+      <div class="er-row er-sub"><span class="er-label">Malteadas (19.5%)</span><span class="er-value muted">$86,400</span></div>
+      <div class="er-row er-sub"><span class="er-label">Crepas (11.8%)</span><span class="er-value muted">$52,500</span></div>
+      <div class="er-row">
+        <span class="er-label">(-) Costos Variables</span>
+        <span class="er-value neg" id="er-costos">$240,275</span>
+      </div>
+      <div class="er-row er-total">
+        <span class="er-label">= Utilidad Bruta</span>
+        <span class="er-value pos" id="er-utilbruta">$202,825</span>
+      </div>
+      <div class="er-row">
+        <span class="er-label">(-) Gastos de Venta</span>
+        <span class="er-value neg">$36,000</span>
+      </div>
+      <div class="er-row">
+        <span class="er-label">(-) Gastos Administrativos</span>
+        <span class="er-value neg">$150,000</span>
+      </div>
+      <div class="er-row er-total">
+        <span class="er-label">= Utilidad Neta</span>
+        <span class="er-value pos" id="er-neta">$16,825</span>
+      </div>
+    </div>
+
+    <!-- Lateral -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Balance -->
+      <div class="card">
+        <div class="card-title">Balance General</div>
+        <div class="er-row"><span class="er-label">Activos & Bienes</span><span class="er-value pos">$40,000</span></div>
+        <div class="er-row"><span class="er-label">Pasivos y Deudas</span><span class="er-value neg">$14,000</span></div>
+        <div class="er-row er-total"><span class="er-label">Capital Contable</span><span class="er-value pos">$26,000</span></div>
+      </div>
+      <!-- Valuación -->
+      <div class="card">
+        <div class="card-title">Valuación del Negocio</div>
+        <div class="metric-box" style="margin-bottom:10px">
+          <div class="mb-val" style="color:var(--accent)">$110,126</div>
+          <div class="mb-label">Valor estimado</div>
+        </div>
+        <div style="font-size:11px;color:var(--text3);">Multiplicador: <strong>5x</strong> sobre utilidad neta</div>
+      </div>
+      <!-- Distribución -->
+      <div class="card">
+        <div class="card-title">Estructura de Costos</div>
+        <div class="prog-wrap">
+          <div class="prog-header"><span class="prog-label">Costos Variables</span><span class="prog-val">54.2%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:54.2%;background:#c8622a;"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-header"><span class="prog-label">Gastos de Venta</span><span class="prog-val">8.1%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:8.1%;background:var(--gold);"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-header"><span class="prog-label">Gastos Administrativos</span><span class="prog-val">33.9%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:33.9%;background:var(--accent);"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-header"><span class="prog-label">Utilidad Neta</span><span class="prog-val">3.8%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:3.8%;background:var(--green);"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PRODUCTOS ══════════════════ -->
+<div id="panel-productos" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Productos & Servicios</div>
+      <div class="page-subtitle">Precios, volúmenes, costos y márgenes</div>
+    </div>
+    <button class="btn btn-primary" onclick="showModal('prod')">+ Agregar Producto</button>
+  </div>
+
+  <div class="kpi-grid" id="prod-kpis"></div>
+
+  <div class="card mb16">
+    <div class="card-title">Tabla de Productos</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th><th>Precio Unit.</th><th>Volumen</th><th>Ventas</th><th>Distribución</th>
+            <th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>Costo Total</th>
+            <th>Util. Bruta</th><th>% Utilidad</th><th>Util. Total</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="prod-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Distribución de Ventas</div>
+      <div class="donut-wrap">
+        <canvas id="prod-donut" width="130" height="130"></canvas>
+        <div class="donut-legend" id="prod-legend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Margen de Utilidad por Producto</div>
+      <div id="prod-margins"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ GASTOS ══════════════════ -->
+<div id="panel-gastos" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Gastos Operativos</div>
+      <div class="page-subtitle">Gastos de venta y administrativos mensuales</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Gastos de Venta -->
+    <div class="card">
+      <div class="card-title">Gastos de Venta</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Monto Mensual</th><th>Anual</th><th>%</th></tr></thead>
+          <tbody id="gv-tbody"></tbody>
+        </table>
+      </div>
+      <hr class="div">
+      <div style="display:flex;gap:14px;margin-top:4px;">
+        <div class="fg" style="flex:1">
+          <label>Nuevo Concepto</label>
+          <input id="gv-concepto" type="text" placeholder="Ej: Redes Sociales">
+        </div>
+        <div class="fg">
+          <label>Monto</label>
+          <input id="gv-monto" type="number" placeholder="0" style="width:100px">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn btn-primary" onclick="addGasto('venta')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gastos Administrativos -->
+    <div class="card">
+      <div class="card-title">Gastos Administrativos</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Monto Mensual</th><th>Anual</th><th>%</th></tr></thead>
+          <tbody id="ga-tbody"></tbody>
+        </table>
+      </div>
+      <hr class="div">
+      <div style="display:flex;gap:14px;margin-top:4px;">
+        <div class="fg" style="flex:1">
+          <label>Nuevo Concepto</label>
+          <input id="ga-concepto" type="text" placeholder="Ej: Internet">
+        </div>
+        <div class="fg">
+          <label>Monto</label>
+          <input id="ga-monto" type="number" placeholder="0" style="width:100px">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn btn-primary" onclick="addGasto('admin')">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráficas gastos -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Composición Gastos de Venta</div>
+      <div class="donut-wrap">
+        <canvas id="gv-donut" width="120" height="120"></canvas>
+        <div class="donut-legend" id="gv-legend"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Composición Gastos Administrativos</div>
+      <div class="donut-wrap">
+        <canvas id="ga-donut" width="120" height="120"></canvas>
+        <div class="donut-legend" id="ga-legend"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ EDO. RESULTADOS ══════════════════ -->
+<div id="panel-resultados" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Estado de Resultados</div>
+      <div class="page-subtitle">Proyección mensual con crecimiento aplicado</div>
+    </div>
+    <div class="btn-row">
+      <div class="fg">
+        <label>% Crecimiento Anual</label>
+        <input id="inp-crecimiento" type="number" value="10" step="1" style="width:80px;" oninput="renderResultados()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Totales -->
+  <div class="kpi-grid" id="er-kpis" style="grid-template-columns:repeat(3,1fr)"></div>
+
+  <div class="card mb16">
+    <div class="card-title">Ingresos vs Egresos Mensuales</div>
+    <div class="bar-chart" id="er-bar"></div>
+    <div style="display:flex;gap:16px;margin-top:10px;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text3)"><span style="display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px"></span>Ingresos</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text3)"><span style="display:inline-block;width:10px;height:10px;background:var(--red);border-radius:2px"></span>Egresos</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text3)"><span style="display:inline-block;width:10px;height:10px;background:var(--accent3);border-radius:2px"></span>Utilidad Neta</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Detalle Mensual</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Concepto</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th><th>M7</th><th>M8</th><th>M9</th><th>M10</th><th>M11</th><th>M12</th><th>Total Anual</th></tr>
+        </thead>
+        <tbody id="er-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ PUNTO DE EQUILIBRIO ══════════════════ -->
+<div id="panel-equilibrio" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Punto de Equilibrio</div>
+      <div class="page-subtitle">Unidades y monto mínimo para cubrir gastos fijos</div>
+    </div>
+    <div class="fg">
+      <label>Gastos Fijos Mensuales</label>
+      <input id="inp-gf" type="number" value="15500" oninput="renderEquilibrio()">
+    </div>
+  </div>
+
+  <div class="grid-3 mb16">
+    <div class="eq-box">
+      <div class="eq-title">Punto de Equilibrio (Unidades)</div>
+      <div class="eq-value" id="eq-unidades">884</div>
+      <div class="eq-sub">unidades mensuales necesarias</div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+      <div class="kpi-label">Punto de Equilibrio ($)</div>
+      <div class="kpi-value" style="color:var(--accent2);font-size:28px" id="eq-monetario">$33,862</div>
+      <div class="kpi-sub">ventas mínimas mensuales</div>
+    </div>
+    <div class="card">
+      <div class="card-title">% Margen Contribución</div>
+      <div class="metric-box">
+        <div class="mb-val" style="color:var(--accent3)" id="eq-margen">45.8%</div>
+        <div class="mb-label">Margen Ponderado</div>
+      </div>
+      <hr class="div">
+      <div style="font-size:11px;color:var(--text3)">Volumen actual: <strong>1,034 uds</strong> · Ventas: <strong>$36,925</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Comprobación del Punto de Equilibrio por Producto</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Producto</th><th>Precio</th><th>Volumen Actual</th><th>Distribución</th><th>Margen Bruto</th><th>Margen Ponderado</th><th>PE (Unidades)</th><th>PE (Ventas $)</th></tr>
+        </thead>
+        <tbody id="eq-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title">Estructura en Punto de Equilibrio</div>
+    <div id="eq-estructura"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ VENDEDORES ══════════════════ -->
+<div id="panel-vendedores" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Equipo de Ventas</div>
+      <div class="page-subtitle">Punto de equilibrio por vendedor</div>
+    </div>
+    <button class="btn btn-primary" onclick="showModal('vend')">+ Agregar Vendedor</button>
+  </div>
+
+  <div class="kpi-grid" id="vend-kpis"></div>
+
+  <div class="grid-65">
+    <div class="card">
+      <div class="card-title">Tabla de Vendedores</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Vendedor</th><th>Sueldo Mensual</th><th>% del Total</th><th>Unidades PE</th><th>Ventas PE</th><th>Objetivo de Venta</th><th></th></tr>
+          </thead>
+          <tbody id="vend-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Distribución de Sueldos</div>
+      <div class="donut-wrap" style="flex-direction:column;gap:12px;">
+        <canvas id="vend-donut" width="120" height="120" style="margin:0 auto;"></canvas>
+        <div class="donut-legend" id="vend-legend"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ COSTEO ══════════════════ -->
+<div id="panel-costeo" class="panel">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Costeo de Producto</div>
+      <div class="page-subtitle">Estructura financiera y precio sugerido</div>
+    </div>
+    <div class="btn-row">
+      <div class="fg">
+        <label>Producto</label>
+        <select id="sel-prod-costeo" onchange="renderCosteo()">
+          <option>Jugos</option><option>Ensaladas</option><option>Fruta</option><option>Malteadas</option><option>Crepas</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>% Utilidad Deseada</label>
+        <input id="inp-util-deseada" type="number" value="35" step="1" oninput="renderCosteo()">
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Estructura de costos -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Costos & Producción</div>
+        <div id="costeo-costos"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Gastos Directos (Admin.)</div>
+        <div id="costeo-directos"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Gastos Indirectos (Venta)</div>
+        <div id="costeo-indirectos"></div>
+      </div>
+    </div>
+
+    <!-- Precio sugerido -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">Precio Sugerido</div>
+        <div id="costeo-precio" style="text-align:center;padding:16px 0;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Estructura Financiera del Producto</div>
+        <div id="costeo-estructura"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">KPIs del Producto</div>
+        <div id="costeo-kpis"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- MODAL -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;">
+  <div id="modal-content" style="background:var(--surface);border-radius:var(--radius);padding:28px;min-width:460px;max-width:600px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2);">
+    <button onclick="closeModal()" style="position:absolute;top:14px;right:14px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const DB = {
+  productos: [
+    { nombre:'Jugos',     precio:45, volumen:276, costos:[2.5,4,3,1.75,10] },
+    { nombre:'Ensaladas', precio:40, volumen:185, costos:[1.8,4,3.2,1.5,9] },
+    { nombre:'Fruta',     precio:35, volumen:158, costos:[1.5,4,3.2,1.6,11] },
+    { nombre:'Malteadas', precio:30, volumen:240, costos:[1.25,4,3,1,8] },
+    { nombre:'Crepas',    precio:25, volumen:175, costos:[1.5,4,3.1,1.3,7.5] }
+  ],
+  gastosVenta: [
+    { concepto:'Comisión', monto:500 },
+    { concepto:'Marketing', monto:1300 },
+    { concepto:'Publicidad', monto:400 },
+    { concepto:'Impresiones', monto:250 },
+    { concepto:'Evento', monto:550 }
+  ],
+  gastosAdmin: [
+    { concepto:'Nómina', monto:6400 },
+    { concepto:'Renta', monto:3400 },
+    { concepto:'Equipo de Oficina', monto:1500 },
+    { concepto:'Limpieza', monto:400 },
+    { concepto:'Gasolina', monto:800 }
+  ],
+  vendedores: [
+    { nombre:'José',   sueldo:2500 },
+    { nombre:'Juan',   sueldo:2200 },
+    { nombre:'Diana',  sueldo:1900 },
+    { nombre:'Francis',sueldo:1800 },
+    { nombre:'Leo',    sueldo:1650 }
+  ]
+};
+
+const COLORS = ['#1a3a2a','#c8622a','#2a6a4a','#b8960c','#2a5aa0','#8a3a6a','#3a7a8a'];
+const MESES = ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'];
+
+// ══════════════════════════════════════════
+// COMPUTED
+// ══════════════════════════════════════════
+function calcProducto(p) {
+  const costoTotal = p.costos.reduce((a,b)=>a+b, 0);
+  const ventas     = p.precio * p.volumen;
+  const costosTotal = costoTotal * p.volumen;
+  const utilBruta  = p.precio - costoTotal;
+  const utilTotal  = utilBruta * p.volumen;
+  const pctUtil    = utilBruta / p.precio;
+  return { costoTotal, ventas, costosTotal, utilBruta, utilTotal, pctUtil };
+}
+
+function totalVolumen() { return DB.productos.reduce((s,p)=>s+p.volumen,0); }
+function totalVentas()  { return DB.productos.reduce((s,p)=>s+calcProducto(p).ventas,0); }
+function totalCostosV() { return DB.productos.reduce((s,p)=>s+calcProducto(p).costosTotal,0); }
+function totalGV()      { return DB.gastosVenta.reduce((s,g)=>s+g.monto,0); }
+function totalGA()      { return DB.gastosAdmin.reduce((s,g)=>s+g.monto,0); }
+function totalGF()      { return totalGV() + totalGA(); }
+function utilBrutaMes() { return totalVentas() - totalCostosV(); }
+function utilNetaMes()  { return utilBrutaMes() - totalGF(); }
+
+// ══════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════
+const fmt = (n,d=0) => '$' + n.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct = n => (n*100).toFixed(1)+'%';
+function toast(msg) {
+  const el=document.createElement('div'); el.className='toast'; el.textContent=msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(),2500);
+}
+
+// ══════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  const renders = {
+    resumen: renderResumen,
+    productos: renderProductos,
+    gastos: renderGastos,
+    resultados: renderResultados,
+    equilibrio: renderEquilibrio,
+    vendedores: renderVendedores,
+    costeo: renderCosteo
+  };
+  if(renders[id]) renders[id]();
+}
+
+function recalc() {
+  renderResumen(); toast('✓ Todo recalculado');
+}
+
+// ══════════════════════════════════════════
+// RESUMEN
+// ══════════════════════════════════════════
+function renderResumen() {
+  const ing  = totalVentas()*12;
+  const cos  = totalCostosV()*12;
+  const gf   = totalGF()*12;
+  const neta = (utilNetaMes())*12;
+  document.getElementById('kpi-ingresos').textContent = fmt(ing);
+  document.getElementById('kpi-costos').textContent   = fmt(cos);
+  document.getElementById('kpi-gastos').textContent   = fmt(gf);
+  document.getElementById('kpi-utilidad').textContent = fmt(neta);
+  document.getElementById('er-ingresos').textContent  = fmt(ing);
+  document.getElementById('er-costos').textContent    = fmt(cos);
+  document.getElementById('er-utilbruta').textContent = fmt(ing-cos);
+  document.getElementById('er-neta').textContent      = fmt(neta);
+}
+
+// ══════════════════════════════════════════
+// PRODUCTOS
+// ══════════════════════════════════════════
+function renderProductos() {
+  const tvol = totalVolumen(); const tven = totalVentas();
+  // KPIs
+  const kpiEl = document.getElementById('prod-kpis');
+  const tkcs = [['--kc:var(--green);--kcolor:var(--green)','Total Ventas/Mes',fmt(tven),'5 productos'],
+                ['--kc:var(--accent2);--kcolor:var(--accent2)','Total Costos Var.',fmt(totalCostosV()),'mensual'],
+                ['--kc:var(--accent3);--kcolor:var(--accent3)','Utilidad Bruta',fmt(utilBrutaMes()),pct(utilBrutaMes()/tven)+' margen'],
+                ['--kc:var(--gold);--kcolor:var(--gold)','Volumen Total',tvol+' uds','mensual']];
+  kpiEl.innerHTML = tkcs.map(([s,l,v,sub])=>`<div class="kpi-card" style="${s}"><div class="kpi-label">${l}</div><div class="kpi-value">${v}</div><div class="kpi-sub">${sub}</div></div>`).join('');
+
+  // Tabla
+  const tbody = document.getElementById('prod-tbody');
+  tbody.innerHTML = DB.productos.map((p,i)=>{
+    const c = calcProducto(p);
+    const dist = c.ventas/tven;
+    return `<tr>
+      <td><strong>${p.nombre}</strong></td>
+      <td class="mono">${fmt(p.precio)}</td>
+      <td class="mono">${p.volumen}</td>
+      <td class="mono pos">${fmt(c.ventas)}</td>
+      <td class="mono">${pct(dist)}</td>
+      ${p.costos.map(cc=>`<td class="mono muted">${fmt(cc,2)}</td>`).join('')}
+      <td class="mono neg">${fmt(c.costoTotal,2)}</td>
+      <td class="mono pos">${fmt(c.utilBruta,2)}</td>
+      <td class="mono">${pct(c.pctUtil)}</td>
+      <td class="mono pos">${fmt(c.utilTotal)}</td>
+      <td><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="delProducto(${i})">✕</button></td>
+    </tr>`;
+  }).join('') + `<tr class="total-row">
+    <td>TOTAL</td><td class="mono">${fmt(totalVentas()/totalVolumen(),2)}</td>
+    <td class="mono">${tvol}</td><td class="mono pos">${fmt(tven)}</td><td class="mono">100%</td>
+    <td colspan="5"></td>
+    <td class="mono neg">${fmt(totalCostosV())}</td><td></td><td></td>
+    <td class="mono pos">${fmt(DB.productos.reduce((s,p)=>s+calcProducto(p).utilTotal,0))}</td><td></td>
+  </tr>`;
+
+  // Donut ventas
+  drawDonut('prod-donut', DB.productos.map(p=>calcProducto(p).ventas));
+  const legendEl = document.getElementById('prod-legend');
+  const totV = tven;
+  legendEl.innerHTML = DB.productos.map((p,i)=>`
+    <div class="legend-item">
+      <span class="legend-dot" style="background:${COLORS[i]}"></span>
+      <span>${p.nombre}</span>
+      <span class="legend-pct">${pct(calcProducto(p).ventas/totV)}</span>
+    </div>`).join('');
+
+  // Margenes
+  const margDiv = document.getElementById('prod-margins');
+  margDiv.innerHTML = DB.productos.map(p=>{
+    const c = calcProducto(p);
+    return `<div class="prog-wrap">
+      <div class="prog-header"><span class="prog-label">${p.nombre}</span><span class="prog-val">${pct(c.pctUtil)}</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${c.pctUtil*100}%;background:var(--green)"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function delProducto(i) {
+  DB.productos.splice(i,1); renderProductos(); toast('Producto eliminado');
+}
+
+// ══════════════════════════════════════════
+// GASTOS
+// ══════════════════════════════════════════
+function renderGastos() {
+  renderGastosTable('gv', DB.gastosVenta);
+  renderGastosTable('ga', DB.gastosAdmin);
+  drawDonut('gv-donut', DB.gastosVenta.map(g=>g.monto));
+  drawDonut('ga-donut', DB.gastosAdmin.map(g=>g.monto));
+  renderGastosLegend('gv-legend', DB.gastosVenta);
+  renderGastosLegend('ga-legend', DB.gastosAdmin);
+}
+
+function renderGastosTable(id, arr) {
+  const total = arr.reduce((s,g)=>s+g.monto,0);
+  document.getElementById(id+'-tbody').innerHTML = arr.map((g,i)=>`<tr>
+    <td>${g.concepto}</td>
+    <td class="mono">${fmt(g.monto)}</td>
+    <td class="mono">${fmt(g.monto*12)}</td>
+    <td class="mono">${pct(g.monto/total)}</td>
+  </tr>`).join('') + `<tr class="total-row"><td>TOTAL</td><td class="mono">${fmt(total)}</td><td class="mono">${fmt(total*12)}</td><td class="mono">100%</td></tr>`;
+}
+
+function renderGastosLegend(id, arr) {
+  const total = arr.reduce((s,g)=>s+g.monto,0);
+  document.getElementById(id).innerHTML = arr.map((g,i)=>`
+    <div class="legend-item">
+      <span class="legend-dot" style="background:${COLORS[i]}"></span>
+      <span>${g.concepto}</span>
+      <span class="legend-pct">${pct(g.monto/total)}</span>
+    </div>`).join('');
+}
+
+function addGasto(tipo) {
+  const concId = tipo==='venta'?'gv-concepto':'ga-concepto';
+  const montoId = tipo==='venta'?'gv-monto':'ga-monto';
+  const conc = document.getElementById(concId).value.trim();
+  const monto = parseFloat(document.getElementById(montoId).value)||0;
+  if(!conc||!monto){toast('⚠ Completa concepto y monto');return;}
+  if(tipo==='venta') DB.gastosVenta.push({concepto:conc,monto});
+  else DB.gastosAdmin.push({concepto:conc,monto});
+  document.getElementById(concId).value='';
+  document.getElementById(montoId).value='';
+  renderGastos(); toast('✓ Gasto agregado');
+}
+
+// ══════════════════════════════════════════
+// ESTADO DE RESULTADOS (proyección)
+// ══════════════════════════════════════════
+function renderResultados() {
+  const cr = (parseFloat(document.getElementById('inp-crecimiento').value)||10)/100;
+  const rate = cr/12; // tasa mensual
+  const gf = totalGF();
+
+  const ing = [], egr = [], util = [];
+  let baseIng = totalVentas();
+  let baseEgr = totalCostosV() + gf;
+  for(let m=0;m<12;m++){
+    const i = baseIng * Math.pow(1+rate, m);
+    const cv = totalCostosV() * Math.pow(1+rate, m);
+    const e = cv + gf;
+    ing.push(i); egr.push(e); util.push(i-e);
+  }
+  const totalIng = ing.reduce((a,b)=>a+b,0);
+  const totalEgr = egr.reduce((a,b)=>a+b,0);
+  const totalUtil = util.reduce((a,b)=>a+b,0);
+
+  // KPIs
+  document.getElementById('er-kpis').innerHTML = `
+    <div class="kpi-card" style="--kc:var(--green);--kcolor:var(--green)"><div class="kpi-label">Ingreso Anual Proyectado</div><div class="kpi-value">${fmt(totalIng)}</div><div class="kpi-sub">con ${(cr*100).toFixed(1)}% crecimiento</div></div>
+    <div class="kpi-card" style="--kc:var(--accent2);--kcolor:var(--accent2)"><div class="kpi-label">Egreso Anual Proyectado</div><div class="kpi-value">${fmt(totalEgr)}</div><div class="kpi-sub">costos + gastos fijos</div></div>
+    <div class="kpi-card" style="--kc:var(--accent3);--kcolor:var(--accent3)"><div class="kpi-label">Utilidad Neta Proyectada</div><div class="kpi-value">${fmt(totalUtil)}</div><div class="kpi-sub">${pct(totalUtil/totalIng)} margen</div></div>
+  `;
+
+  // Bar chart
+  const maxV = Math.max(...ing,...egr);
+  document.getElementById('er-bar').innerHTML = MESES.map((m,i)=>`
+    <div class="bar-col">
+      <div class="bar" style="height:${(ing[i]/maxV)*120}px;background:var(--green);opacity:.7" title="${m}: ${fmt(ing[i])}"></div>
+      <div class="bar" style="height:${(egr[i]/maxV)*120}px;background:var(--red);opacity:.6;margin-top:2px" title="Egr: ${fmt(egr[i])}"></div>
+      <div class="bar" style="height:${Math.max(0,util[i]/maxV*120)}px;background:var(--accent3);opacity:.8;margin-top:2px" title="Util: ${fmt(util[i])}"></div>
+      <span class="bar-label">${m}</span>
+    </div>`).join('');
+
+  // Table rows
+  const rows = [
+    ['(+) Ingresos & Ventas', ing, 'pos'],
+    ['(-) Costos Variables',  ing.map((_,i)=>totalCostosV()*Math.pow(1+rate,i)), 'neg'],
+    ['(=) Utilidad Bruta',    ing.map((_,i)=>ing[i]-totalCostosV()*Math.pow(1+rate,i)), 'pos'],
+    ['(-) Gastos de Venta',   new Array(12).fill(totalGV()), 'neg'],
+    ['(-) Gastos Admin.',     new Array(12).fill(totalGA()), 'neg'],
+    ['(=) Utilidad Neta',     util, 'pos']
+  ];
+  document.getElementById('er-table-body').innerHTML = rows.map(([label, vals, cls])=>`
+    <tr ${label.startsWith('(=')?'class="total-row"':''}>
+      <td>${label}</td>
+      ${vals.map(v=>`<td class="mono ${cls}">${fmt(v)}</td>`).join('')}
+      <td class="mono ${cls}"><strong>${fmt(vals.reduce((a,b)=>a+b,0))}</strong></td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════════
+// PUNTO DE EQUILIBRIO
+// ══════════════════════════════════════════
+function renderEquilibrio() {
+  const gf = parseFloat(document.getElementById('inp-gf').value)||15500;
+  const tvol = totalVolumen(); const tven = totalVentas();
+
+  // Margen ponderado
+  let margenPond = 0;
+  DB.productos.forEach(p=>{
+    const c = calcProducto(p);
+    const dist = c.ventas/tven;
+    margenPond += c.utilBruta * dist;
+  });
+  const pctMargen = margenPond / (tven/tvol);
+
+  const peUnidades = gf / margenPond * (tven/tvol);
+  const peMon = gf / pctMargen;
+
+  document.getElementById('eq-unidades').textContent = Math.ceil(peUnidades).toLocaleString();
+  document.getElementById('eq-monetario').textContent = fmt(peMon);
+  document.getElementById('eq-margen').textContent = pct(pctMargen);
+
+  // Tabla productos
+  const tbody = document.getElementById('eq-tbody');
+  tbody.innerHTML = DB.productos.map(p=>{
+    const c = calcProducto(p); const dist = c.ventas/tven;
+    const peUnd = (gf * dist) / c.utilBruta;
+    const peV   = peUnd * p.precio;
+    return `<tr>
+      <td><strong>${p.nombre}</strong></td>
+      <td class="mono">${fmt(p.precio)}</td>
+      <td class="mono">${p.volumen}</td>
+      <td class="mono">${pct(dist)}</td>
+      <td class="mono pos">${fmt(c.utilBruta,2)}</td>
+      <td class="mono">${fmt(c.utilBruta*dist,4)}</td>
+      <td class="mono"><span class="badge badge-gold">${Math.ceil(peUnd)}</span></td>
+      <td class="mono">${fmt(peV)}</td>
+    </tr>`;
+  }).join('') + `<tr class="total-row"><td colspan="6">TOTALES</td><td class="mono">${Math.ceil(peUnidades)}</td><td class="mono">${fmt(peMon)}</td></tr>`;
+
+  // Estructura
+  const peVen = peMon;
+  const peCostos = DB.productos.reduce((s,p)=>{
+    const c=calcProducto(p); const dist=c.ventas/tven;
+    return s + c.costoTotal * (peVen*dist/p.precio);
+  },0);
+  document.getElementById('eq-estructura').innerHTML = [
+    ['Ingresos & Ventas','pos',peVen,1],
+    ['Costos Variables','neg',peCostos,peCostos/peVen],
+    ['Utilidad Bruta','pos',peVen-peCostos,(peVen-peCostos)/peVen],
+    ['Gastos Fijos','neg',gf,gf/peVen],
+    ['Utilidad Neta','muted',peVen-peCostos-gf,(peVen-peCostos-gf)/peVen]
+  ].map(([l,c,v,p])=>`<div class="er-row"><span class="er-label">${l}</span><span class="er-value ${c}">${fmt(v)} <small style="opacity:.5">${pct(p)}</small></span></div>`).join('');
+}
+
+// ══════════════════════════════════════════
+// VENDEDORES
+// ══════════════════════════════════════════
+function renderVendedores() {
+  const totalSueldos = DB.vendedores.reduce((s,v)=>s+v.sueldo,0);
+  const gf = totalGF();
+  const tvol = totalVolumen(); const tven = totalVentas();
+  // margen ponderado
+  let margenPond = 0;
+  DB.productos.forEach(p=>{ const c=calcProducto(p); margenPond += c.utilBruta*(c.ventas/tven); });
+  const pctMargen = margenPond/(tven/tvol);
+
+  // KPIs
+  document.getElementById('vend-kpis').innerHTML = `
+    <div class="kpi-card" style="--kc:var(--accent);--kcolor:var(--accent)"><div class="kpi-label">Total Vendedores</div><div class="kpi-value">${DB.vendedores.length}</div><div class="kpi-sub">equipo activo</div></div>
+    <div class="kpi-card" style="--kc:var(--accent2);--kcolor:var(--accent2)"><div class="kpi-label">Nómina Total</div><div class="kpi-value">${fmt(totalSueldos)}</div><div class="kpi-sub">mensual</div></div>
+    <div class="kpi-card" style="--kc:var(--green);--kcolor:var(--green)"><div class="kpi-label">PE Promedio</div><div class="kpi-value">${fmt(totalSueldos/pctMargen/DB.vendedores.length)}</div><div class="kpi-sub">ventas por vendedor</div></div>
+    <div class="kpi-card" style="--kc:var(--gold);--kcolor:var(--gold)"><div class="kpi-label">Objetivo Total</div><div class="kpi-value">${fmt(totalSueldos/pctMargen)}</div><div class="kpi-sub">ventas para cubrir nómina</div></div>
+  `;
+
+  // Tabla
+  document.getElementById('vend-tbody').innerHTML = DB.vendedores.map((v,i)=>{
+    const pctSueldo = v.sueldo/totalSueldos;
+    const peMon = v.sueldo/pctMargen;
+    const peObjUnds = peMon/(tven/tvol);
+    return `<tr>
+      <td><strong>${v.nombre}</strong></td>
+      <td class="mono">${fmt(v.sueldo)}</td>
+      <td class="mono">${pct(pctSueldo)}</td>
+      <td class="mono">${Math.ceil(peObjUnds).toLocaleString()}</td>
+      <td class="mono pos">${fmt(peMon)}</td>
+      <td class="mono"><span class="badge badge-gold">${fmt(peMon+tven/DB.vendedores.length)}</span></td>
+      <td><button class="btn btn-ghost" style="padding:3px 8px;font-size:10px" onclick="delVendedor(${i})">✕</button></td>
+    </tr>`;
+  }).join('') + `<tr class="total-row"><td>TOTAL</td><td class="mono">${fmt(totalSueldos)}</td><td class="mono">100%</td><td colspan="4"></td></tr>`;
+
+  // Donut
+  drawDonut('vend-donut', DB.vendedores.map(v=>v.sueldo));
+  document.getElementById('vend-legend').innerHTML = DB.vendedores.map((v,i)=>`
+    <div class="legend-item">
+      <span class="legend-dot" style="background:${COLORS[i]}"></span>
+      <span>${v.nombre}</span>
+      <span class="legend-pct">${fmt(v.sueldo)}</span>
+    </div>`).join('');
+}
+
+function delVendedor(i) {
+  DB.vendedores.splice(i,1); renderVendedores(); toast('Vendedor eliminado');
+}
+
+// ══════════════════════════════════════════
+// COSTEO
+// ══════════════════════════════════════════
+function renderCosteo() {
+  const sel = document.getElementById('sel-prod-costeo').value;
+  const pct_util = (parseFloat(document.getElementById('inp-util-deseada').value)||35)/100;
+  const prod = DB.productos.find(p=>p.nombre===sel);
+  if(!prod) return;
+
+  const costoUnit = prod.costos.reduce((a,b)=>a+b,0);
+  const tven = totalVentas();
+  const distrib = calcProducto(prod).ventas/tven;
+  const tvol = totalVolumen();
+
+  // Gastos directos unitarios (admin)
+  const totalAdminMes = totalGA();
+  const gastosDirectosUnit = totalAdminMes/tvol * distrib/(prod.volumen/tvol);
+  // más exacto: prorrateado por volumen
+  const gaUnitario = totalAdminMes/tvol;
+
+  // Gastos indirectos unitarios (venta)
+  const totalVentaMes = totalGV();
+  const gaIndUnitario = totalVentaMes/tvol;
+
+  const costoTotal = costoUnit + gaUnitario + gaIndUnitario;
+  const precioSugerido = costoTotal / (1 - pct_util);
+
+  // Render costos producción
+  const costoNames = ['Costo 1','Costo 2','Costo 3','Costo 4','Costo 5'];
+  document.getElementById('costeo-costos').innerHTML = prod.costos.map((c,i)=>`
+    <div class="er-row er-sub"><span class="er-label">${costoNames[i]}</span><span class="er-value mono">${fmt(c,2)}</span></div>`).join('') +
+    `<div class="er-row er-total"><span class="er-label">Total Costos Var.</span><span class="er-value mono">${fmt(costoUnit,2)}</span></div>`;
+
+  // Gastos directos
+  document.getElementById('costeo-directos').innerHTML = DB.gastosAdmin.map(g=>{
+    const unit = g.monto/tvol;
+    return `<div class="er-row er-sub"><span class="er-label">${g.concepto}</span><span class="er-value mono muted">${fmt(unit,4)}</span></div>`;
+  }).join('') + `<div class="er-row er-total"><span class="er-label">Total Gts. Directos</span><span class="er-value mono">${fmt(gaUnitario,4)}</span></div>`;
+
+  // Gastos indirectos
+  document.getElementById('costeo-indirectos').innerHTML = DB.gastosVenta.map(g=>{
+    const unit = g.monto/tvol;
+    return `<div class="er-row er-sub"><span class="er-label">${g.concepto}</span><span class="er-value mono muted">${fmt(unit,4)}</span></div>`;
+  }).join('') + `<div class="er-row er-total"><span class="er-label">Total Gts. Indirectos</span><span class="er-value mono">${fmt(gaIndUnitario,4)}</span></div>`;
+
+  // Precio sugerido
+  document.getElementById('costeo-precio').innerHTML = `
+    <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--accent);line-height:1;">${fmt(precioSugerido,2)}</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:8px;font-family:'IBM Plex Mono',monospace;">precio sugerido · ${(pct_util*100).toFixed(0)}% utilidad deseada</div>
+    <hr class="div" style="margin:14px 0;">
+    <div style="font-size:12px;color:var(--text2);">Precio actual: <strong>${fmt(prod.precio)}</strong></div>
+    <div style="font-size:11px;margin-top:4px;color:${prod.precio>=precioSugerido?'var(--green)':'var(--red)'}">
+      ${prod.precio>=precioSugerido?'✓ Precio cubre la utilidad deseada':'⚠ Precio por debajo del sugerido'}
+    </div>`;
+
+  // Estructura financiera
+  const margenBruto = prod.precio - costoUnit;
+  const margenContrib = prod.precio - costoUnit - gaUnitario;
+  const utilProd = prod.precio - costoTotal;
+  document.getElementById('costeo-estructura').innerHTML = [
+    ['(+) Precio','pos',prod.precio,1],
+    ['Costos Variables','neg',costoUnit,costoUnit/prod.precio],
+    ['Margen Bruto','pos',margenBruto,margenBruto/prod.precio],
+    ['Gastos Directos','neg',gaUnitario,gaUnitario/prod.precio],
+    ['Margen Contribución','pos',margenContrib,margenContrib/prod.precio],
+    ['Gastos Indirectos','neg',gaIndUnitario,gaIndUnitario/prod.precio],
+    ['Utilidad Producto','pos',utilProd,utilProd/prod.precio]
+  ].map(([l,c,v,p])=>`<div class="er-row"><span class="er-label">${l}</span><span class="er-value ${c}">${fmt(v,2)} <small style="opacity:.5">${pct(p)}</small></span></div>`).join('');
+
+  // KPIs costeo
+  document.getElementById('costeo-kpis').innerHTML = `
+    <div class="prog-wrap"><div class="prog-header"><span class="prog-label">Margen Bruto</span><span class="prog-val">${pct(margenBruto/prod.precio)}</span></div><div class="prog-track"><div class="prog-fill" style="width:${margenBruto/prod.precio*100}%;background:var(--green)"></div></div></div>
+    <div class="prog-wrap"><div class="prog-header"><span class="prog-label">Margen Contribución</span><span class="prog-val">${pct(margenContrib/prod.precio)}</span></div><div class="prog-track"><div class="prog-fill" style="width:${margenContrib/prod.precio*100}%;background:var(--accent3)"></div></div></div>
+    <div class="prog-wrap"><div class="prog-header"><span class="prog-label">Utilidad de Producto</span><span class="prog-val">${pct(utilProd/prod.precio)}</span></div><div class="prog-track"><div class="prog-fill" style="width:${Math.max(0,utilProd/prod.precio*100)}%;background:var(--gold)"></div></div></div>
+  `;
+}
+
+// ══════════════════════════════════════════
+// DONUT
+// ══════════════════════════════════════════
+function drawDonut(canvasId, values) {
+  const canvas = document.getElementById(canvasId); if(!canvas)return;
+  const ctx = canvas.getContext('2d');
+  const total = values.reduce((a,b)=>a+b,0);
+  let start = -Math.PI/2;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const cx=canvas.width/2, cy=canvas.height/2, r=Math.min(cx,cy)-4;
+  values.forEach((v,i)=>{
+    if(!v) return;
+    const angle = (v/total)*Math.PI*2;
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,start,start+angle);
+    ctx.fillStyle=COLORS[i]; ctx.fill();
+    start+=angle;
+  });
+  ctx.beginPath(); ctx.arc(cx,cy,r*.58,0,Math.PI*2);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--surface')||'#fff';
+  ctx.fill();
+}
+
+// ══════════════════════════════════════════
+// MODALS
+// ══════════════════════════════════════════
+function showModal(type) {
+  document.getElementById('modal-overlay').style.display='flex';
+  const body = document.getElementById('modal-body');
+  if(type==='prod') {
+    body.innerHTML = `
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--accent);margin-bottom:20px">Nuevo Producto</div>
+      <div class="form-grid">
+        <div class="fg"><label>Nombre</label><input id="mp-nombre" type="text" placeholder="Ej: Smoothies"></div>
+        <div class="fg"><label>Precio Unitario</label><input id="mp-precio" type="number" placeholder="0"></div>
+        <div class="fg"><label>Volumen Mensual</label><input id="mp-vol" type="number" placeholder="0"></div>
+        <div class="fg"><label>Costo 1</label><input id="mp-c1" type="number" placeholder="0" step="0.01"></div>
+        <div class="fg"><label>Costo 2</label><input id="mp-c2" type="number" placeholder="0" step="0.01"></div>
+        <div class="fg"><label>Costo 3</label><input id="mp-c3" type="number" placeholder="0" step="0.01"></div>
+        <div class="fg"><label>Costo 4</label><input id="mp-c4" type="number" placeholder="0" step="0.01"></div>
+        <div class="fg"><label>Costo 5</label><input id="mp-c5" type="number" placeholder="0" step="0.01"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="saveProducto()">Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+  } else if(type==='vend') {
+    body.innerHTML = `
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--accent);margin-bottom:20px">Nuevo Vendedor</div>
+      <div class="form-grid">
+        <div class="fg"><label>Nombre</label><input id="mv-nombre" type="text" placeholder="Ej: Ana"></div>
+        <div class="fg"><label>Sueldo Mensual</label><input id="mv-sueldo" type="number" placeholder="0"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="saveVendedor()">Guardar</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>`;
+  }
+}
+
+function closeModal() { document.getElementById('modal-overlay').style.display='none'; }
+document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+function saveProducto() {
+  const nombre=document.getElementById('mp-nombre').value.trim();
+  const precio=parseFloat(document.getElementById('mp-precio').value)||0;
+  const volumen=parseInt(document.getElementById('mp-vol').value)||0;
+  const costos=[1,2,3,4,5].map(i=>parseFloat(document.getElementById('mp-c'+i).value)||0);
+  if(!nombre||!precio||!volumen){toast('⚠ Completa todos los campos');return;}
+  DB.productos.push({nombre,precio,volumen,costos});
+  closeModal(); renderProductos(); toast('✓ Producto agregado');
+}
+
+function saveVendedor() {
+  const nombre=document.getElementById('mv-nombre').value.trim();
+  const sueldo=parseFloat(document.getElementById('mv-sueldo').value)||0;
+  if(!nombre||!sueldo){toast('⚠ Completa todos los campos');return;}
+  DB.vendedores.push({nombre,sueldo});
+  closeModal(); renderVendedores(); toast('✓ Vendedor agregado');
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+renderResumen();
+</script>
+</body>
+</html>
